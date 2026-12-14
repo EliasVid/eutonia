@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
-    "import": "node --env-file-if-exists=.env.local scripts/import-catalog.js",
+    "import": "node --env-file-if-exists=.env.live scripts/import-catalog.js",
     "test": "node --test",
     "hash": "node scripts/hash-password.js"
   },

@@ -23,9 +23,10 @@ once `.env.local` has every value from `.env.example`.
 `/outfit` sends the customer's photo and the in-stock products to an AI model and shows what it picks.
 Photos are not stored. The model depends on which key is set:
 
-- `GEMINI_API_KEY`: free tier, local testing only. Google may use what it receives, so never test with
-  customers' photos. The live site refuses to use it.
-- `OPENROUTER_API_KEY`: Qwen 3.7 Flash, paid, for the live site. It is used whenever it is set.
+- `GEMINI_API_KEY`: free tier, for testing and the demo. Google may review and use what it receives, and
+  the consent text in `public/outfit.html` says so.
+- `OPENROUTER_API_KEY`: Qwen 3.7 Flash, paid, for the real launch. It is used whenever it is set. Change
+  the consent text when you add it.
 
 Restart `npm run dev` after adding a key. Each search prints its token count, which is what it costs.
 Limits (20 searches an hour per visitor, 200 a day in total) are at the top of `api/match.js`.
@@ -53,4 +54,5 @@ after that, products are edited in `/gestion`. Two things the printed catalog do
 3. Give the R2 bucket a custom domain before launch and use it as `R2_PUBLIC_URL`. Cloudflare limits
    `r2.dev` addresses to development, and photo addresses are saved with each product, so set it
    before the next step.
-4. Put the same values in `.env.local` and run `npm run import` once to load the catalog.
+4. Put the Redis and R2 values in a file named `.env.live` and run `npm run import` once to load the catalog.
+   Keep them out of `.env.local`, or `npm run dev` would edit the live store.

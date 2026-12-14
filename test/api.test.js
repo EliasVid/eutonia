@@ -195,7 +195,7 @@ async function withAI(reply, run) {
     await run(requests);
   } finally {
     globalThis.fetch = realFetch;
-    for (const name of ['GEMINI_API_KEY', 'OPENROUTER_API_KEY', 'VERCEL_ENV']) delete process.env[name];
+    for (const name of ['GEMINI_API_KEY', 'OPENROUTER_API_KEY']) delete process.env[name];
   }
 }
 const photo = 'data:image/jpeg;base64,/9j/4AAQ';
@@ -277,17 +277,19 @@ test('searches are limited per visitor and per day', async () => {
   });
 });
 
-test('customer photos on the live site never go to the free Gemini tier', async () => {
+test('OpenRouter replaces Gemini as soon as its key is set', async () => {
   await create();
   await withAI({ content: { outfit: false } }, async (requests) => {
-    process.env.VERCEL_ENV = 'production';
-    assert.match((await match()).body.error, /OPENROUTER_API_KEY/);
-    assert.equal(requests.length, 0);
+    assert.equal((await match()).status, 200);
+    assert.match(requests[0].url, /googleapis/);
     process.env.OPENROUTER_API_KEY = 'paid';
     assert.equal((await match()).status, 200);
-    assert.match(requests[0].url, /openrouter/);
-    assert.equal(requests[0].key, 'Bearer paid');
-    assert.deepEqual(requests[0].body.reasoning, { enabled: false });
+    assert.match(requests[1].url, /openrouter/);
+    assert.equal(requests[1].key, 'Bearer paid');
+    assert.deepEqual(requests[1].body.reasoning, { enabled: false });
+    delete process.env.OPENROUTER_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    assert.match((await match()).body.error, /GEMINI_API_KEY/);
   });
 });
 

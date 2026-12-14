@@ -1,5 +1,6 @@
 // Fills an empty store with catalogo/productos.json and its photos.
-// npm run dev does it by itself; npm run import does it for the store in .env.local.
+// npm run dev does it by itself; npm run import does it for the live store, whose values go in
+// .env.live so that npm run dev never touches it.
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -32,8 +33,8 @@ export async function importCatalog() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const name of ['REDIS_URL', 'R2_ENDPOINT', 'R2_BUCKET', 'R2_PUBLIC_URL']) {
-    if (!process.env[name]) throw new Error(`Add ${name} to .env.local first.`);
+  for (const name of ['REDIS_URL', 'R2_ENDPOINT', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET', 'R2_PUBLIC_URL']) {
+    if (!process.env[name]) throw new Error(`Add ${name} to .env.live first.`);
   }
   console.log(`Imported ${await importCatalog()} products.`);
   await getRedis().quit();

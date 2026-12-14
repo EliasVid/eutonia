@@ -14,11 +14,10 @@ const GEMINI = {
   options: { model: 'gemini-3.5-flash-lite', reasoning_effort: 'minimal' }
 };
 
-// Google may use and review what the free Gemini tier receives, so the live
-// site never falls back to it: customers' photos only go to OpenRouter.
+// Google may use and review what the free Gemini tier receives. The consent text
+// in outfit.html says so: change it when the store moves to OpenRouter.
 function provider() {
-  const isLive = process.env.VERCEL_ENV === 'production';
-  const choice = process.env.OPENROUTER_API_KEY || isLive ? QWEN : GEMINI;
+  const choice = process.env.OPENROUTER_API_KEY ? QWEN : GEMINI;
   if (!process.env[choice.key]) throw new HttpError(503, `Falta configurar ${choice.key} en el servidor.`);
   return choice;
 }
