@@ -1,0 +1,26 @@
+{
+  "name": "eutonia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "import": "node --env-file-if-exists=.env.local scripts/import-catalog.js",
+    "test": "node --test",
+    "hash": "node scripts/hash-password.js"
+  },
+  "redisMemoryServer": {
+    "disablePostinstall": "1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "bcryptjs": "^3.0.3",
+    "cookie": "^2.0.2",
+    "formidable": "^3.5.4",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "redis-memory-server": "^0.18.1"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrar a la gestión de Eutonía</title>
+  <link rel="icon" href="/img/icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Baskervville:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/gestion.css">
+</head>
+<body class="login-page">
+  <form class="login" id="login">
+    <img src="/img/e.svg" alt="" width="44" height="60"><h1>Eutonía</h1>
+    <div class="field"><label for="password">Contraseña</label>
+      <input id="password" type="password" autocomplete="current-password" required autofocus></div>
+    <p class="error" id="loginError" role="alert"></p>
+    <button class="btn">Entrar</button>
+  </form>
+  <script type="module">
+    import { $, api } from '/js/ui.js';
+    $('#login').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = $('button', event.target);
+      button.disabled = true;
+      $('#loginError').textContent = '';
+      try {
+        await api('login', { method: 'POST', body: { password: $('#password').value } });
+        location.replace('/gestion');
+      } catch (error) {
+        $('#loginError').textContent = error.message;
+        button.disabled = false;
+        $('#password').select();
+      }
+    });
+  </script>
+</body>
+</html>

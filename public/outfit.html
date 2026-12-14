@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combina tu outfit con Eutonía</title>
+  <meta name="description" content="Sube una foto de tu outfit y mira qué accesorios le van, entre los que tenemos disponibles hoy.">
+  <link rel="icon" href="/img/icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Baskervville:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/tienda.css">
+</head>
+<body>
+  <header class="catalog-top">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/img/e.svg" alt="" width="22" height="30">Eutonía</a>
+      <nav aria-label="Principal"><a href="/catalogo">Catálogo</a>
+        <button class="bag-btn" id="openBag" type="button">Bolsa <output id="bagCount" aria-label="Productos en la bolsa">0</output></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap outfit">
+    <form class="outfit-form" id="outfitForm">
+      <label class="outfit-photo" id="drop">
+        <input class="sr-only" id="photo" type="file" accept="image/*">
+        <img id="preview" alt="La foto de tu outfit" hidden>
+        <svg class="chain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 120 100 0"/></svg>
+        <span class="btn" id="photoLabel">Elegir foto</span>
+      </label>
+      <div class="outfit-ask">
+        <fieldset id="types" hidden>
+          <legend>¿Qué buscas?</legend>
+          <div class="choices"></div>
+          <p class="note">Elige uno o varios. Si no eliges, te sugerimos de todo un poco.</p>
+        </fieldset>
+        <label class="consent"><input type="checkbox" id="consent" required>
+          <span>Acepto que mi foto se envíe a un servicio externo de inteligencia artificial, que puede estar fuera de Colombia, para sugerirme accesorios. Eutonía no la guarda.</span></label>
+        <button class="btn" id="send" type="submit">Ver qué le va</button>
+        <p class="error" id="outfitError" role="alert"></p>
+      </div>
+    </form>
+
+    <div class="outfit-side">
+      <h1>Combina tu outfit</h1>
+      <div id="picks" aria-live="polite">
+        <p>Sube una foto de lo que te vas a poner y te mostramos los accesorios que le van, entre los que tenemos disponibles hoy.</p>
+        <p>Funciona mejor con buena luz y la ropa completa, puesta o sobre la cama. No hace falta que salga tu cara.</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/outfit.js"></script>
+</body>
+</html>

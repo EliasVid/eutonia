@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gestión de Eutonía</title>
+  <link rel="icon" href="/img/icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Baskervville:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/gestion.css">
+</head>
+<body hidden>
+  <header class="top">
+    <span class="brand">Eutonía</span>
+    <nav aria-label="Secciones">
+      <a href="#ventas">Ventas</a>
+      <a href="#inventario">Inventario</a>
+    </nav>
+    <a class="side" href="/catalogo" target="_blank">Ver tienda</a>
+    <button class="side" type="button" id="logout">Salir</button>
+  </header>
+
+  <main>
+    <section id="ventas" aria-labelledby="salesTitle">
+      <div class="head"><h1 id="salesTitle">Ventas</h1><button class="btn" type="button" id="newSale">Registrar venta</button></div>
+      <div class="day-picker">
+        <button class="btn btn-quiet" type="button" id="prevDay" aria-label="Día anterior">‹</button>
+        <label class="sr-only" for="salesDate">Día</label><input type="date" id="salesDate">
+        <button class="btn btn-quiet" type="button" id="nextDay" aria-label="Día siguiente">›</button>
+        <button class="btn btn-quiet" type="button" id="today">Hoy</button>
+      </div>
+      <p class="error" id="salesError" role="alert"></p>
+      <div class="summary">
+        <div class="day-total"><h2 id="dayLabel"></h2><p class="big" id="dayTotal"></p><p id="dayDetail"></p></div>
+        <figure class="week"><figcaption>Últimos 7 días</figcaption><div class="bars" id="week"></div></figure>
+        <dl class="facts"><div><dt id="monthLabel"></dt><dd id="monthTotal"></dd></div><div><dt>Más vendido del día</dt><dd id="bestSeller"></dd></div></dl>
+      </div>
+      <ul class="rows" id="salesList"></ul>
+    </section>
+
+    <section id="inventario" aria-labelledby="inventoryTitle" hidden>
+      <div class="head"><h1 id="inventoryTitle">Inventario</h1><button class="btn" type="button" id="newProduct">Agregar producto</button></div>
+      <label class="sr-only" for="inventorySearch">Buscar producto</label>
+      <input type="search" id="inventorySearch" placeholder="Buscar por nombre, categoría o referencia" autocomplete="off">
+      <p class="error" id="missingPrices"></p>
+      <p class="note" id="inventoryCount" role="status"></p>
+      <p class="error" id="inventoryError" role="alert"></p>
+      <ul class="rows" id="inventoryList"></ul>
+    </section>
+  </main>
+
+  <dialog id="saleDialog" aria-labelledby="saleTitle">
+    <form class="sheet" id="saleForm">
+      <header><h2 id="saleTitle">Registrar venta</h2><button class="close" data-close type="button" aria-label="Cerrar">×</button></header>
+      <div class="sheet-body" id="saleBody"></div>
+    </form>
+  </dialog>
+
+  <dialog id="productDialog" aria-labelledby="formTitle">
+    <form class="sheet" id="productForm" novalidate>
+      <header><h2 id="formTitle"></h2><button class="close" data-close type="button" aria-label="Cerrar">×</button></header>
+      <div class="sheet-body">
+        <div class="field"><span class="label" id="photosLabel">Fotos</span>
+          <p class="note">La primera es la portada.</p>
+          <div class="photos" id="photos" role="group" aria-labelledby="photosLabel"></div></div>
+        <div class="field"><label for="name">Nombre</label><input id="name" maxlength="120" autocomplete="off"></div>
+        <div class="pair">
+          <div class="field"><label for="category">Categoría</label><select id="category"></select></div>
+          <div class="field"><label for="price">Precio en pesos</label><input id="price" inputmode="numeric" autocomplete="off" placeholder="45.000"></div>
+        </div>
+        <div class="field"><label for="description">Descripción (opcional)</label><textarea id="description" rows="3" maxlength="1000"></textarea></div>
+        <div class="field"><label for="style">Estilo, para combinar con outfits</label><textarea id="style" rows="2" maxlength="200" aria-describedby="styleNote"></textarea>
+          <p class="note" id="styleNote">La tienda no lo muestra. Si lo dejas vacío en un producto nuevo, se escribe solo a partir de la primera foto.</p></div>
+        <fieldset class="variants"><legend class="label">Tonos y cantidades</legend>
+          <p class="note">Deja la talla vacía si es única.</p>
+          <div id="variants"></div>
+          <button class="btn btn-quiet" type="button" id="addVariant">Agregar otro tono</button>
+        </fieldset>
+      </div>
+      <footer><p class="error" id="formError" role="alert"></p><button class="btn" id="saveProduct">Guardar producto</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form class="confirm" method="dialog">
+      <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+      <div><button class="btn btn-quiet" value="no" autofocus>Cancelar</button><button class="btn" value="yes" id="confirmYes"></button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/js/gestion.js"></script>
+</body>
+</html>

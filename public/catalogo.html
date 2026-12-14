@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Eutonía</title>
+  <meta name="description" content="Aretes, collares, pulseras y anillos disponibles hoy en Eutonía.">
+  <link rel="icon" href="/img/icono.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Baskervville:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/tienda.css">
+</head>
+<body>
+  <header class="catalog-top">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/img/e.svg" alt="" width="22" height="30">Eutonía</a>
+      <nav aria-label="Principal"><span class="contact" hidden></span>
+        <button class="bag-btn" id="openBag" type="button">Bolsa <output id="bagCount" aria-label="Productos en la bolsa">0</output></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters">
+      <h1>Catálogo</h1>
+      <p>¿Ya sabes qué te vas a poner? <a class="link" href="/outfit">Busca con una foto de tu outfit</a></p>
+      <label class="sr-only" for="search">Buscar en el catálogo</label>
+      <input id="search" type="search" placeholder="Buscar por nombre" autocomplete="off">
+      <div class="choices" id="categoryFilter" role="group" aria-label="Categoría"></div>
+      <div class="choices" id="toneFilter" role="group" aria-label="Tono"></div>
+    </div>
+    <p class="sr-only" id="resultCount" role="status"></p>
+    <div id="results"><p>Cargando el catálogo…</p></div>
+  </main>
+
+  <footer class="site"><div class="bar"><span class="brand">Eutonía</span><nav aria-label="Contacto"><a href="/outfit">Tu outfit</a><span class="contact" hidden></span></nav></div></footer>
+
+  <script type="module" src="/js/catalogo.js"></script>
+</body>
+</html>
